@@ -1,0 +1,44 @@
+You have scored this resume across four categories. Now produce the meta-analysis.
+
+Category scores:
+- open_source:      {{ open_source.score }} / 25
+- self_projects:    {{ self_projects.score }} / 25
+- production:       {{ production.score }} / 25
+- technical_skills: {{ technical_skills.score }} / 25
+- total:            {{ total }} / 100
+
+Candidate name: {{ resume.name }}
+GitHub: {{ resume.github }}
+Skills: {{ resume.skills | join(', ') }}
+
+{% if jd_text %}Job Description:
+{{ jd_text }}
+{% endif %}
+
+The HackerRank hiring agent also awards bonus points for:
+- Publications or technical blog posts
+- Patents
+- Competitive programming profiles (LeetCode, Codeforces, TopCoder)
+- Notable OSS maintainer roles (not just contributor)
+
+And applies deductions for:
+- Skills listed with no supporting evidence anywhere in the resume
+- Vague buzzwords: "team player", "strong communicator", "fast learner", "familiar with X"
+- Claiming frameworks or languages not demonstrated in any project or work entry
+
+GitHub signals the hiring agent pulls separately (profile-level, not resume):
+- Number of public repos
+- Commit frequency over last 12 months
+- Top 7 repos by contribution
+- Language diversity
+- README quality on pinned repos
+
+Return JSON only:
+{
+  "verdict": "<one honest sentence summarizing overall strength vs the rubric>",
+  "summary": "<2-3 sentence summary of what's strong and what's weak>",
+  "jd_gaps": ["<specific gap between resume and job description, if JD provided>"],
+  "bonus_opportunities": ["<specific bonus point action the candidate can take>"],
+  "deduction_risks": ["<specific vague claim or unsupported skill that risks a deduction>"],
+  "github_checklist": ["<specific GitHub profile improvement action>"]
+}

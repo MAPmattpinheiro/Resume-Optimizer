@@ -1,0 +1,43 @@
+Score this resume's open source signals against the HackerRank hiring-agent rubric.
+
+The hiring agent awards up to 25 points for open_source based on:
+- PRs merged to external (non-own) repositories
+- Meaningful GitHub contributions with commit author evidence
+- Stars earned on own repos (signals community value)
+- OSS maintainer or core contributor roles
+- Presence of a GitHub profile URL on the resume
+
+Resume data:
+Name: {{ resume.name }}
+GitHub: {{ resume.github }}
+Skills: {{ resume.skills | join(', ') }}
+
+Work highlights:
+{% for job in resume.work %}
+  {{ job.company }} — {{ job.title }}
+  {% for h in job.highlights %}  • {{ h }}{% endfor %}
+{% endfor %}
+
+Projects:
+{% for proj in resume.projects %}
+  {{ proj.name }} — {{ proj.url }}
+  {{ proj.description }}
+  {% for h in proj.highlights %}  • {{ h }}{% endfor %}
+{% endfor %}
+
+Awards:
+{% for award in resume.awards %}
+  {{ award.title }} — {{ award.summary }}
+{% endfor %}
+
+{% if jd_text %}Job Description Context:
+{{ jd_text }}
+{% endif %}
+
+Score 0–25 and return JSON only:
+{
+  "score": <integer 0-25>,
+  "present_signals": ["<what open source evidence exists>"],
+  "missing_signals": ["<what's needed to score higher>"],
+  "actions": ["<specific, actionable rewrite instruction>"]
+}

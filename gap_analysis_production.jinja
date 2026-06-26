@@ -1,0 +1,34 @@
+Score this resume's production experience signals against the HackerRank hiring-agent rubric.
+
+The hiring agent awards up to 25 points for production based on:
+- Systems handling real users at meaningful scale (DAU, MAU, req/sec, data volume)
+- Production deployments (not just "built" — shipped, running, monitored)
+- Measurable business impact (revenue, cost savings, latency reduction, uptime)
+- On-call, incident response, or SLA ownership
+- Multi-team or cross-functional delivery
+- System design at scale: sharding, caching, queuing, observability
+
+Resume data:
+Work Experience:
+{% for job in resume.work %}
+  {{ job.company }} — {{ job.title }} ({{ job.start_date }} – {{ job.end_date }})
+  {% for h in job.highlights %}  • {{ h }}{% endfor %}
+{% endfor %}
+
+Projects:
+{% for proj in resume.projects %}
+  {{ proj.name }} — {{ proj.description }}
+  {% for h in proj.highlights %}  • {{ h }}{% endfor %}
+{% endfor %}
+
+{% if jd_text %}Job Description Context:
+{{ jd_text }}
+{% endif %}
+
+Score 0–25 and return JSON only:
+{
+  "score": <integer 0-25>,
+  "present_signals": ["<what production evidence exists>"],
+  "missing_signals": ["<what's needed to score higher>"],
+  "actions": ["<specific, actionable rewrite instruction>"]
+}

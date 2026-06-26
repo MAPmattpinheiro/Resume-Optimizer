@@ -1,0 +1,36 @@
+Score this resume's technical skills signals against the HackerRank hiring-agent rubric.
+
+The hiring agent awards up to 25 points for technical_skills based on:
+- Depth in at least one primary language (not just listed — demonstrated in projects/work)
+- Breadth across frameworks, databases, cloud, and tooling
+- System design vocabulary: microservices, distributed systems, CAP theorem, etc.
+- DevOps/infra exposure: CI/CD, containers, IaC, observability
+- Data engineering signals if relevant: pipelines, warehouses, streaming
+- Evidence that skills listed are actually used, not just claimed
+
+Resume data:
+Skills: {{ resume.skills | join(', ') }}
+
+Work highlights:
+{% for job in resume.work %}
+  {{ job.company }} — {{ job.title }}
+  {% for h in job.highlights %}  • {{ h }}{% endfor %}
+{% endfor %}
+
+Projects:
+{% for proj in resume.projects %}
+  {{ proj.name }}: {{ proj.description }}
+  Keywords: {{ proj.keywords | join(', ') }}
+{% endfor %}
+
+{% if jd_text %}Job Description Context:
+{{ jd_text }}
+{% endif %}
+
+Score 0–25 and return JSON only:
+{
+  "score": <integer 0-25>,
+  "present_signals": ["<what technical skill evidence exists>"],
+  "missing_signals": ["<what's needed to score higher>"],
+  "actions": ["<specific, actionable rewrite instruction>"]
+}

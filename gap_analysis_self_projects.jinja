@@ -1,0 +1,35 @@
+Score this resume's self-project signals against the HackerRank hiring-agent rubric.
+
+The hiring agent awards up to 25 points for self_projects based on:
+- Personal projects that solve a real, identifiable problem
+- Projects with a public URL (GitHub, live demo, app store)
+- Evidence of deployment (hosted, live, in use)
+- Project scope and technical ambition
+- Clear description of what it does and why it exists
+
+Resume data:
+Projects:
+{% for proj in resume.projects %}
+  {{ proj.name }}
+  URL: {{ proj.url }}
+  Description: {{ proj.description }}
+  {% for h in proj.highlights %}  • {{ h }}{% endfor %}
+  Keywords: {{ proj.keywords | join(', ') }}
+{% endfor %}
+
+Work highlights (may contain project-like work):
+{% for job in resume.work %}
+  {% for h in job.highlights %}  • {{ h }}{% endfor %}
+{% endfor %}
+
+{% if jd_text %}Job Description Context:
+{{ jd_text }}
+{% endif %}
+
+Score 0–25 and return JSON only:
+{
+  "score": <integer 0-25>,
+  "present_signals": ["<what self-project evidence exists>"],
+  "missing_signals": ["<what's needed to score higher>"],
+  "actions": ["<specific, actionable rewrite instruction>"]
+}

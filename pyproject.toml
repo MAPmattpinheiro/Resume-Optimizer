@@ -1,0 +1,34 @@
+[project]
+name = "resume-optimizer"
+version = "0.1.0"
+description = "Counter-agent to interviewstreet/hiring-agent — optimize your resume against the HackerRank scoring rubric"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "pymupdf>=1.24.0",
+    "jinja2>=3.1.4",
+    "pydantic>=2.7.0",
+    "python-dotenv>=1.0.1",
+    "ollama>=0.2.1",
+    "google-generativeai>=0.7.2",
+]
+
+[project.scripts]
+resume-optimizer = "optimize:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/resume-optimizer"
+"Counter-target" = "https://github.com/interviewstreet/hiring-agent"
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+log_cli = true
+log_cli_level = "WARNING"

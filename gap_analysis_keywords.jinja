@@ -1,0 +1,24 @@
+Identify keyword gaps in this resume against the HackerRank hiring-agent technical rubric.
+{% if jd_text %}Also cross-reference against the provided job description.{% endif %}
+
+High-value keywords the hiring agent looks for include:
+distributed systems, microservices, Kubernetes, Kafka, observability, infrastructure as code,
+high availability, fault tolerance, load balancing, sharding, caching, message queues,
+system design, REST API, GraphQL, CI/CD, Docker, Terraform, AWS, GCP, Azure,
+PostgreSQL, Redis, Elasticsearch, data pipelines, event-driven architecture,
+open source contributions, PRs merged, GitHub, production deployment, SLA, on-call
+
+Resume skills: {{ resume.skills | join(', ') }}
+
+Resume raw text summary:
+{{ resume.raw_text[:2000] }}
+
+{% if jd_text %}Job Description:
+{{ jd_text }}
+{% endif %}
+
+Return JSON only:
+{
+  "present": ["<keyword found in resume>"],
+  "missing": ["<high-value keyword absent from resume>"]
+}
